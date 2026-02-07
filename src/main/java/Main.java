@@ -68,8 +68,11 @@ public class Main {
 
         int aspectRatioLoc = GL30.glGetUniformLocation(shaderProgram,"aspectRatio");
         // pega o ID do uniform do aspectRatio pelo nome
+        int angleLoc = GL30.glGetUniformLocation(shaderProgram,"angle");
+        // pega o ID do uniform do aspectRatio pelo nome
 
         GL30.glUniform1f(aspectRatioLoc,aspectRatio);
+        GL30.glUniform1f(angleLoc,frame/60F);
 
         GL30.glBindBuffer(GL30.GL_ARRAY_BUFFER, vertexArray); // Coloca o buffer de vértices na localização simbólica GL_ARRAY_BUFFER
         GL30.glEnableVertexAttribArray(VERTEX_LOC); // Define o nosso buffer como uma "array de atributos"
