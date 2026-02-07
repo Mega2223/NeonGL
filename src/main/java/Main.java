@@ -17,7 +17,7 @@ public class Main {
         float[] triangle = {
                 .5F,0,0,0,
                 -.5F,0,0,0,
-                0,.5F,0,0
+                0, (float) Math.sqrt(.5F),0,0
         };
         int triangleArray = OpenGLManager.genArrayBufferObject(triangle);
         // manda o array de informação para a GPU
@@ -37,6 +37,7 @@ public class Main {
             if (milisSinceLastRender > (1000 / Utils.TARGET_FPS)) {
                 // Caso já tenha se passado tempo suficiente, renderiza a cena
                 long cycleStart = System.currentTimeMillis();
+                aspectRatio = window.width / (float) window.height;
                 renderTriangle(shaderProgram,triangleArray);
                 window.update();
                 milisSinceLastRender = 0;
@@ -44,6 +45,8 @@ public class Main {
             }
         }
     }
+
+    static float aspectRatio = 1;
 
     static final int VERTEX_LOC = 0; // localização do ponto que definimos no shader
     static final int COLOR_LOC = 1; // localização da cor
@@ -55,6 +58,12 @@ public class Main {
         }
 
         GL30.glUseProgram(shaderProgram); // Falamos pro OpenGL usar o nosso shader
+
+        int aspectRatioLoc = GL30.glGetUniformLocation(shaderProgram,"aspectRatio");
+        // pega o ID do uniform do aspectRatio pelo nome
+
+        GL30.glUniform1f(aspectRatioLoc,aspectRatio);
+
         GL30.glBindBuffer(GL30.GL_ARRAY_BUFFER, vertexArray); // Coloca o buffer de vértices na localização simbólica GL_ARRAY_BUFFER
         GL30.glEnableVertexAttribArray(VERTEX_LOC); // Define o nosso buffer como uma "array de atributos"
 

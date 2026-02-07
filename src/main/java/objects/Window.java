@@ -11,7 +11,8 @@ import static org.lwjgl.glfw.GLFW.glfwInit;
 
 public class Window {
     public final long windowName; // ID da janela no GLFW
-    int width, height;
+    public int width;
+    public int height;
     final String title;
 
     public Window(String title, int width, int height) {
