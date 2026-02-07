@@ -22,15 +22,9 @@ public class Main {
         int triangleArray = OpenGLManager.genArrayBufferObject(triangle);
         // manda o array de informação para a GPU
 
-        float[] colors = {
-                1,0,0,1,
-                0,1,0,1,
-                0,0,1,1
-        };
-        int colorArray = OpenGLManager.genArrayBufferObject(colors);
-
         // Compila o shader
-        int shaderProgram = OpenGLManager.compileShader();
+        int shaderProgram = OpenGLManager.compileShaderProgram();
+
 
         // Loop de renderização
         long milisSinceLastRender = 0;
@@ -43,7 +37,7 @@ public class Main {
             if (milisSinceLastRender > (1000 / Utils.TARGET_FPS)) {
                 // Caso já tenha se passado tempo suficiente, renderiza a cena
                 long cycleStart = System.currentTimeMillis();
-                renderTriangle(shaderProgram,triangleArray,colorArray);
+                renderTriangle(shaderProgram,triangleArray);
                 window.update();
                 milisSinceLastRender = 0;
                 frame++;
@@ -54,24 +48,20 @@ public class Main {
     static final int VERTEX_LOC = 0; // localização do ponto que definimos no shader
     static final int COLOR_LOC = 1; // localização da cor
 
-    public static void renderTriangle(int shaderProgram, int vertexArray, int colorArray){
+    public static void renderTriangle(int shaderProgram, int vertexArray){
         int error = GL30.glGetError();
         if(error != 0){
-            System.out.printf("ERROR: %d\n",error);
+            System.out.printf("ERROR: %d (frame %d)\n",error,frame);
         }
 
         GL30.glUseProgram(shaderProgram); // Falamos pro OpenGL usar o nosso shader
         GL30.glBindBuffer(GL30.GL_ARRAY_BUFFER, vertexArray); // Coloca o buffer de vértices na localização simbólica GL_ARRAY_BUFFER
         GL30.glEnableVertexAttribArray(VERTEX_LOC); // Define o nosso buffer como uma "array de atributos"
 
-        // Dá a informação de como o OpenGL deve interpretar os dados da array
-        // que tem os nossos vértices, o vertexPosition sempre vai estar
-        // na coordenada 0 no shader
-        // o array é constituído de 3 vértices, cada um com 4 floats
-        GL30.glVertexAttribPointer(VERTEX_LOC, 3, GL30.GL_FLOAT, false, 0, 0L);
+        // Explica os dados do array de vertices (3 pontos, em formato de float)
+        GL30.glVertexAttribPointer(VERTEX_LOC, 4, GL30.GL_FLOAT, false, 0, 0L);
 
         GL30.glDrawArrays(GL30.GL_TRIANGLES, 0, 3);
-        // Renderiza um triângulo de 3 vértices, começando no índice 0
         GL30.glDisableVertexAttribArray(VERTEX_LOC);
     }
 }
